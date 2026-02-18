@@ -59,10 +59,11 @@ function App() {
   function handleSelectFriend(friend) {
     // setSelectedFriend(friend);
     setSelectedFriend((curr) => (curr?.id === friend.id ? null : friend));
-    setShowAddFriend(false);
     setBill("");
     setPaidByUser("");
     setWhoIsPaying("user");
+
+    setShowAddFriend(false);
   }
 
   return (
@@ -91,6 +92,7 @@ function App() {
           setWhoIsPaying={setWhoIsPaying}
           restBill={restBill}
           handleSubmit={handleSubmit}
+          key={selectedFriend.id}
         />
       )}
     </div>
